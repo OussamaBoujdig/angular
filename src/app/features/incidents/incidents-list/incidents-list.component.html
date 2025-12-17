@@ -1,0 +1,181 @@
+<app-layout userRole="admin">
+  <!-- Page Header -->
+  <div class="page-header">
+    <div class="header-content">
+      <div>
+        <h1 class="page-title">Gestion des Incidents</h1>
+        <p class="page-subtitle">{{ filteredIncidents.length }} incident(s) trouvé(s)</p>
+      </div>
+      <a 
+        routerLink="/incidents/create"
+        class="btn-primary"
+      >
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4" />
+        </svg>
+        <span>Signaler un Incident</span>
+      </a>
+    </div>
+  </div>
+
+  <!-- Filters -->
+  <div class="filters-bar">
+    <div class="filters-content">
+      <div class="filter-buttons">
+        <button 
+          [class.active]="selectedFilter === 'all'"
+          (click)="selectedFilter = 'all'"
+          class="filter-btn"
+        >
+          Tous ({{ incidents.length }})
+        </button>
+        <button 
+          [class.active]="selectedFilter === 'open'"
+          (click)="selectedFilter = 'open'"
+          class="filter-btn"
+        >
+          Ouverts ({{ openIncidentsCount }})
+        </button>
+        <button 
+          [class.active]="selectedFilter === 'investigating'"
+          (click)="selectedFilter = 'investigating'"
+          class="filter-btn"
+        >
+          En cours ({{ investigatingIncidentsCount }})
+        </button>
+        <button 
+          [class.active]="selectedFilter === 'resolved'"
+          (click)="selectedFilter = 'resolved'"
+          class="filter-btn"
+        >
+          Résolus ({{ resolvedIncidentsCount }})
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Incidents List -->
+  <div class="content-wrapper">
+    <div class="incidents-list">
+      @for (incident of filteredIncidents; track incident.id) {
+        <div class="incident-card" [ngClass]="getSeverityClass(incident.severity)">
+          <!-- Card Header -->
+          <div class="incident-header">
+            <div class="incident-icon-wrapper">
+              <div class="incident-icon">
+                <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 20 20">
+                  <path fill-rule="evenodd" d="M8.257 3.099c.765-1.36 2.722-1.36 3.486 0l5.58 9.92c.75 1.334-.213 2.98-1.742 2.98H4.42c-1.53 0-2.493-1.646-1.743-2.98l5.58-9.92zM11 13a1 1 0 11-2 0 1 1 0 012 0zm-1-8a1 1 0 00-1 1v3a1 1 0 002 0V6a1 1 0 00-1-1z" clip-rule="evenodd" />
+                </svg>
+              </div>
+            </div>
+            <div class="incident-header-content">
+              <div class="incident-badges">
+                <span class="severity-badge" [ngClass]="getSeverityClass(incident.severity)">
+                  {{ getSeverityLabel(incident.severity) }}
+                </span>
+                <span class="status-badge" [ngClass]="getStatusClass(incident.status)">
+                  {{ getStatusLabel(incident.status) }}
+                </span>
+              </div>
+              <h3 class="incident-title">{{ incident.title }}</h3>
+              <p class="incident-description">{{ incident.description }}</p>
+            </div>
+          </div>
+
+          <!-- Incident Info -->
+          <div class="incident-info">
+            <div class="info-row">
+              <div class="info-item">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
+                </svg>
+                <span class="info-label">Site:</span>
+                <span class="info-value">{{ incident.site }}</span>
+              </div>
+              <div class="info-item">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+                </svg>
+                <span class="info-label">Date:</span>
+                <span class="info-value">{{ incident.date }}</span>
+              </div>
+            </div>
+            <div class="info-row">
+              <div class="info-item">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z" />
+                </svg>
+                <span class="info-label">Signalé par:</span>
+                <span class="info-value">{{ incident.reportedBy }}</span>
+              </div>
+              <div class="info-item">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 20l-5.447-2.724A1 1 0 013 16.382V5.618a1 1 0 011.447-.894L9 7m0 13l6-3m-6 3V7m6 10l4.553 2.276A1 1 0 0021 18.382V7.618a1 1 0 00-.553-.894L15 4m0 13V4m0 0L9 7" />
+                </svg>
+                <span class="info-label">Localisation:</span>
+                <span class="info-value">{{ incident.location }}</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Incident Stats -->
+          <div class="incident-stats">
+            <div class="stat-box">
+              <div class="stat-icon stat-red">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" />
+                </svg>
+              </div>
+              <div class="stat-content">
+                <div class="stat-value">{{ incident.affectedWorkers }}</div>
+                <div class="stat-label">Blessés</div>
+              </div>
+            </div>
+
+            <div class="stat-box">
+              <div class="stat-icon stat-blue">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
+                </svg>
+              </div>
+              <div class="stat-content">
+                <div class="stat-value">{{ incident.witnesses }}</div>
+                <div class="stat-label">Témoins</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Actions -->
+          <div class="incident-actions">
+            <button class="action-btn action-view">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
+              </svg>
+              <span>Voir Détails</span>
+            </button>
+            @if (incident.status !== 'resolved') {
+              <button class="action-btn action-resolve">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+                </svg>
+                <span>Marquer Résolu</span>
+              </button>
+            }
+          </div>
+        </div>
+      } @empty {
+        <div class="empty-state">
+          <svg class="empty-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+          </svg>
+          <h3 class="empty-title">Aucun incident trouvé</h3>
+          <p class="empty-description">Aucun incident ne correspond aux filtres sélectionnés</p>
+        </div>
+      }
+    </div>
+  </div>
+</app-layout>
+

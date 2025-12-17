@@ -1,0 +1,276 @@
+<app-layout userRole="admin">
+  <!-- Page Header -->
+  <div class="page-header">
+    <div class="header-content">
+      <button (click)="cancel()" class="back-button">
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7" />
+        </svg>
+      </button>
+      <div>
+        <h1 class="page-title">Créer un Nouveau Projet</h1>
+        <p class="page-subtitle">Remplissez les informations du projet</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Form Content -->
+  <div class="content-wrapper">
+    <div class="form-container">
+      <form (ngSubmit)="save()" class="project-form">
+        <!-- Basic Information Section -->
+        <div class="form-section">
+          <h2 class="section-title">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+            </svg>
+            <span>Informations Générales</span>
+          </h2>
+          <div class="form-grid">
+            <!-- Project Name -->
+            <div class="form-group col-span-2">
+              <label class="form-label">
+                Nom du Projet <span class="required">*</span>
+              </label>
+              <input 
+                type="text"
+                [(ngModel)]="project.name"
+                name="name"
+                placeholder="Ex: Tour Trinity"
+                required
+                class="form-input"
+              />
+            </div>
+
+            <!-- Location -->
+            <div class="form-group">
+              <label class="form-label">
+                Localisation <span class="required">*</span>
+              </label>
+              <input 
+                type="text"
+                [(ngModel)]="project.location"
+                name="location"
+                placeholder="Ex: Paris 15e"
+                required
+                class="form-input"
+              />
+            </div>
+
+            <!-- Manager -->
+            <div class="form-group">
+              <label class="form-label">
+                Chef de Chantier <span class="required">*</span>
+              </label>
+              <select 
+                [(ngModel)]="project.manager"
+                name="manager"
+                required
+                class="form-select"
+              >
+                <option value="">Sélectionner un chef</option>
+                @for (manager of managers; track manager.id) {
+                  <option [value]="manager.id">{{ manager.name }}</option>
+                }
+              </select>
+            </div>
+
+            <!-- Description -->
+            <div class="form-group col-span-2">
+              <label class="form-label">
+                Description
+              </label>
+              <textarea 
+                [(ngModel)]="project.description"
+                name="description"
+                rows="4"
+                placeholder="Description détaillée du projet..."
+                class="form-textarea"
+              ></textarea>
+            </div>
+          </div>
+        </div>
+
+        <!-- Financial & Timeline Section -->
+        <div class="form-section">
+          <h2 class="section-title">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+            </svg>
+            <span>Budget & Calendrier</span>
+          </h2>
+          <div class="form-grid">
+            <!-- Budget -->
+            <div class="form-group">
+              <label class="form-label">
+                Budget <span class="required">*</span>
+              </label>
+              <input 
+                type="text"
+                [(ngModel)]="project.budget"
+                name="budget"
+                required
+                placeholder="Ex: 2.5M€"
+                class="form-input"
+              />
+            </div>
+
+            <!-- Category -->
+            <div class="form-group">
+              <label class="form-label">
+                Catégorie
+              </label>
+              <select 
+                [(ngModel)]="project.category"
+                name="category"
+                class="form-select"
+              >
+                <option value="construction">Construction</option>
+                <option value="renovation">Rénovation</option>
+                <option value="infrastructure">Infrastructure</option>
+                <option value="demolition">Démolition</option>
+              </select>
+            </div>
+
+            <!-- Start Date -->
+            <div class="form-group">
+              <label class="form-label">
+                Date de Début <span class="required">*</span>
+              </label>
+              <input 
+                type="date"
+                [(ngModel)]="project.startDate"
+                name="startDate"
+                required
+                class="form-input"
+              />
+            </div>
+
+            <!-- End Date -->
+            <div class="form-group">
+              <label class="form-label">
+                Date de Fin Prévue <span class="required">*</span>
+              </label>
+              <input 
+                type="date"
+                [(ngModel)]="project.endDate"
+                name="endDate"
+                required
+                class="form-input"
+              />
+            </div>
+          </div>
+        </div>
+
+        <!-- Status & Priority Section -->
+        <div class="form-section">
+          <h2 class="section-title">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4" />
+            </svg>
+            <span>Statut & Priorité</span>
+          </h2>
+          <div class="form-grid">
+            <!-- Status -->
+            <div class="form-group">
+              <label class="form-label">
+                Statut
+              </label>
+              <div class="space-y-3">
+                <label class="flex items-center p-4 border border-gray-300 rounded-lg cursor-pointer hover:bg-gray-50 transition-colors">
+                  <input 
+                    type="radio"
+                    [(ngModel)]="project.status"
+                    name="status"
+                    value="Active"
+                  />
+                  <div class="ml-3">
+                    <p class="font-medium text-gray-900">Actif</p>
+                    <p class="text-sm text-gray-500">Le projet est en cours</p>
+                  </div>
+                </label>
+                <label class="flex items-center p-4 border border-gray-300 rounded-lg cursor-pointer hover:bg-gray-50 transition-colors">
+                  <input 
+                    type="radio"
+                    [(ngModel)]="project.status"
+                    name="status"
+                    value="On Hold"
+                  />
+                  <div class="ml-3">
+                    <p class="font-medium text-gray-900">En Attente</p>
+                    <p class="text-sm text-gray-500">Le projet est suspendu</p>
+                  </div>
+                </label>
+              </div>
+            </div>
+
+            <!-- Priority -->
+            <div class="form-group">
+              <label class="form-label">
+                Priorité
+              </label>
+              <div class="space-y-3">
+                <label class="flex items-center p-4 border border-gray-300 rounded-lg cursor-pointer hover:bg-gray-50 transition-colors">
+                  <input 
+                    type="radio"
+                    [(ngModel)]="project.priority"
+                    name="priority"
+                    value="high"
+                  />
+                  <div class="ml-3">
+                    <p class="font-medium text-gray-900">Haute</p>
+                    <p class="text-sm text-gray-500">Priorité urgente</p>
+                  </div>
+                </label>
+                <label class="flex items-center p-4 border border-gray-300 rounded-lg cursor-pointer hover:bg-gray-50 transition-colors">
+                  <input 
+                    type="radio"
+                    [(ngModel)]="project.priority"
+                    name="priority"
+                    value="medium"
+                  />
+                  <div class="ml-3">
+                    <p class="font-medium text-gray-900">Moyenne</p>
+                    <p class="text-sm text-gray-500">Priorité normale</p>
+                  </div>
+                </label>
+                <label class="flex items-center p-4 border border-gray-300 rounded-lg cursor-pointer hover:bg-gray-50 transition-colors">
+                  <input 
+                    type="radio"
+                    [(ngModel)]="project.priority"
+                    name="priority"
+                    value="low"
+                  />
+                  <div class="ml-3">
+                    <p class="font-medium text-gray-900">Basse</p>
+                    <p class="text-sm text-gray-500">Peut attendre</p>
+                  </div>
+                </label>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Form Actions -->
+        <div class="form-actions">
+          <button 
+            type="button"
+            (click)="cancel()"
+            class="btn-secondary"
+          >
+            Annuler
+          </button>
+          <button 
+            type="submit"
+            class="btn-primary-large"
+          >
+            Créer le Projet
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+</app-layout>
+
+
+

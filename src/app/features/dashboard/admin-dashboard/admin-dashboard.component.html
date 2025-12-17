@@ -1,0 +1,242 @@
+<app-layout userRole="admin">
+  <!-- Page Header -->
+  <div class="page-header">
+    <div class="header-content">
+      <div>
+        <h1 class="page-title">Vue d'ensemble</h1>
+        <p class="page-subtitle">Tableau de bord administrateur - Supervision globale</p>
+      </div>
+      <div class="header-actions">
+        <button 
+          (click)="navigate('/reports')"
+          class="btn-secondary"
+        >
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 17v-2m3 2v-4m3 4v-6m2 10H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+          </svg>
+          <span>Rapports</span>
+        </button>
+        <button 
+          (click)="navigate('/projects/create')"
+          class="btn-primary"
+        >
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4" />
+          </svg>
+          <span>Nouveau Projet</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Dashboard Content -->
+  <div class="dashboard-container">
+    <!-- KPI Cards -->
+    <div class="kpi-grid">
+      <!-- Total Projects -->
+      <div class="kpi-card kpi-blue">
+        <div class="kpi-header">
+          <div class="kpi-icon-wrapper bg-blue">
+            <svg class="kpi-icon" fill="currentColor" viewBox="0 0 20 20">
+              <path d="M10.707 2.293a1 1 0 00-1.414 0l-7 7a1 1 0 001.414 1.414L4 10.414V17a1 1 0 001 1h2a1 1 0 001-1v-2a1 1 0 011-1h2a1 1 0 011 1v2a1 1 0 001 1h2a1 1 0 001-1v-6.586l.293.293a1 1 0 001.414-1.414l-7-7z" />
+            </svg>
+          </div>
+          <div class="kpi-value">{{ totalProjects }}</div>
+        </div>
+        <div class="kpi-label">Total Projets</div>
+        <div class="kpi-meta">{{ stats.activeProjects }} projets actifs</div>
+      </div>
+
+      <!-- Total Sites -->
+      <div class="kpi-card kpi-green">
+        <div class="kpi-header">
+          <div class="kpi-icon-wrapper bg-green">
+            <svg class="kpi-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
+            </svg>
+          </div>
+          <div class="kpi-value">{{ totalSites }}</div>
+        </div>
+        <div class="kpi-label">Total Sites</div>
+        <div class="kpi-meta">{{ stats.highRiskSites }} à risque élevé</div>
+      </div>
+
+      <!-- Active Managers -->
+      <div class="kpi-card kpi-purple">
+        <div class="kpi-header">
+          <div class="kpi-icon-wrapper bg-purple">
+            <svg class="kpi-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z" />
+            </svg>
+          </div>
+          <div class="kpi-value">{{ activeManagers }}</div>
+        </div>
+        <div class="kpi-label">Chefs Actifs</div>
+        <div class="kpi-meta">Gestion des chantiers</div>
+      </div>
+
+      <!-- Today's Alerts -->
+      <div class="kpi-card kpi-red">
+        <div class="kpi-header">
+          <div class="kpi-icon-wrapper bg-red">
+            <svg class="kpi-icon" fill="currentColor" viewBox="0 0 20 20">
+              <path fill-rule="evenodd" d="M8.257 3.099c.765-1.36 2.722-1.36 3.486 0l5.58 9.92c.75 1.334-.213 2.98-1.742 2.98H4.42c-1.53 0-2.493-1.646-1.743-2.98l5.58-9.92zM11 13a1 1 0 11-2 0 1 1 0 012 0zm-1-8a1 1 0 00-1 1v3a1 1 0 002 0V6a1 1 0 00-1-1z" clip-rule="evenodd" />
+            </svg>
+          </div>
+          <div class="kpi-value">{{ todayAlerts }}</div>
+        </div>
+        <div class="kpi-label">Alertes Aujourd'hui</div>
+        <div class="kpi-meta">Nécessitent attention</div>
+      </div>
+    </div>
+
+    <!-- Main Grid -->
+    <div class="content-grid">
+      <!-- Left Column -->
+      <div class="left-column">
+        <!-- Recent Non-Conformities -->
+        <div class="card">
+          <div class="card-header">
+            <h2 class="card-title">Non-Conformités Récentes</h2>
+            <a routerLink="/incidents" class="card-link">
+              Voir toutes
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
+              </svg>
+            </a>
+          </div>
+          <div class="card-content">
+            <div class="incidents-list">
+              @for (item of nonConformities; track item.id) {
+                <div class="incident-item">
+                  <div class="incident-icon" [ngClass]="{
+                    'incident-high': item.severity === 'high',
+                    'incident-medium': item.severity === 'medium'
+                  }">
+                    @if (item.icon === 'engineering') {
+                      <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20">
+                        <path fill-rule="evenodd" d="M6 6V5a3 3 0 013-3h2a3 3 0 013 3v1h2a2 2 0 012 2v3.57A22.952 22.952 0 0110 13a22.95 22.95 0 01-8-1.43V8a2 2 0 012-2h2zm2-1a1 1 0 011-1h2a1 1 0 011 1v1H8V5zm1 5a1 1 0 011-1h.01a1 1 0 110 2H10a1 1 0 01-1-1z" clip-rule="evenodd" />
+                        <path d="M2 13.692V16a2 2 0 002 2h12a2 2 0 002-2v-2.308A24.974 24.974 0 0110 15c-2.796 0-5.487-.46-8-1.308z" />
+                      </svg>
+                    } @else {
+                      <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20">
+                        <path fill-rule="evenodd" d="M8.257 3.099c.765-1.36 2.722-1.36 3.486 0l5.58 9.92c.75 1.334-.213 2.98-1.742 2.98H4.42c-1.53 0-2.493-1.646-1.743-2.98l5.58-9.92zM11 13a1 1 0 11-2 0 1 1 0 012 0zm-1-8a1 1 0 00-1 1v3a1 1 0 002 0V6a1 1 0 00-1-1z" clip-rule="evenodd" />
+                      </svg>
+                    }
+                  </div>
+                  <div class="incident-content">
+                    <div class="incident-header">
+                      <h3 class="incident-title">{{ item.title }}</h3>
+                      <span class="incident-time">{{ item.time }}</span>
+                    </div>
+                    <p class="incident-subtitle">{{ item.subtitle }}</p>
+                    <div class="incident-meta">
+                      <span class="meta-item">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
+                        </svg>
+                        {{ item.site }}
+                      </span>
+                      <span class="meta-item">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z" />
+                        </svg>
+                        {{ item.manager }}
+                      </span>
+                    </div>
+                  </div>
+                </div>
+              }
+            </div>
+          </div>
+        </div>
+
+        <!-- Project Distribution -->
+        <div class="card">
+          <div class="card-header">
+            <h2 class="card-title">Répartition des Projets</h2>
+          </div>
+          <div class="card-content">
+            <div class="stats-grid">
+              <div class="stat-item stat-green">
+                <div class="stat-circle">{{ stats.activeProjects }}</div>
+                <div class="stat-label">Actifs</div>
+                <div class="stat-sublabel">En cours</div>
+              </div>
+              <div class="stat-item stat-orange">
+                <div class="stat-circle">{{ stats.onHoldProjects }}</div>
+                <div class="stat-label">En Attente</div>
+                <div class="stat-sublabel">Suspendus</div>
+              </div>
+              <div class="stat-item stat-gray">
+                <div class="stat-circle">{{ stats.completedProjects }}</div>
+                <div class="stat-label">Terminés</div>
+                <div class="stat-sublabel">Complétés</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right Column -->
+      <div class="right-column">
+        <!-- Quick Actions -->
+        <div class="card">
+          <div class="card-header">
+            <h2 class="card-title">Actions Rapides</h2>
+          </div>
+          <div class="card-content">
+            <div class="actions-grid">
+              <button (click)="navigate('/projects/create')" class="action-btn action-blue">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4" />
+                </svg>
+                <span>Nouveau Projet</span>
+              </button>
+              <button (click)="navigate('/sites/create')" class="action-btn action-green">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4" />
+                </svg>
+                <span>Nouveau Site</span>
+              </button>
+              <button (click)="navigate('/managers/create')" class="action-btn action-purple">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4" />
+                </svg>
+                <span>Nouveau Chef</span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Top Managers -->
+        <div class="card">
+          <div class="card-header">
+            <h2 class="card-title">Meilleurs Chefs</h2>
+            <a routerLink="/managers" class="card-link-small">Voir tous</a>
+          </div>
+          <div class="card-content">
+            <div class="managers-list">
+              @for (manager of topManagers; track manager.name) {
+                <div class="manager-item">
+                  <div class="manager-avatar">
+                    {{ manager.avatar }}
+                  </div>
+                  <div class="manager-info">
+                    <div class="manager-name">{{ manager.name }}</div>
+                    <div class="manager-stats">{{ manager.projects }} projets • {{ manager.sites }} sites</div>
+                  </div>
+                  <div class="manager-score">
+                    <div class="score-value">{{ manager.compliance }}%</div>
+                    <div class="score-label">Conformité</div>
+                  </div>
+                </div>
+              }
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</app-layout>

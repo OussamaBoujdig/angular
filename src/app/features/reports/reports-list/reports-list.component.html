@@ -1,0 +1,159 @@
+<app-layout userRole="admin">
+  <!-- Page Header -->
+  <div class="page-header">
+    <div class="header-content">
+      <div>
+        <h1 class="page-title">Rapports Quotidiens</h1>
+        <p class="page-subtitle">Rapports de sécurité journaliers</p>
+      </div>
+      <button 
+        (click)="generateReport()"
+        class="btn-primary"
+      >
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4" />
+        </svg>
+        <span>Générer Rapport du Jour</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- Reports Content -->
+  <div class="content-wrapper">
+    <!-- Stats Overview -->
+    <div class="stats-overview">
+      <div class="stat-card">
+        <div class="stat-icon stat-blue">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+          </svg>
+        </div>
+        <div class="stat-details">
+          <div class="stat-value">{{ reports.length }}</div>
+          <div class="stat-label">Rapports Totaux</div>
+        </div>
+      </div>
+
+      <div class="stat-card">
+        <div class="stat-icon stat-green">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+          </svg>
+        </div>
+        <div class="stat-details">
+          <div class="stat-value">93%</div>
+          <div class="stat-label">Conformité Moyenne</div>
+        </div>
+      </div>
+
+      <div class="stat-card">
+        <div class="stat-icon stat-orange">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 9a2 2 0 012-2h.93a2 2 0 001.664-.89l.812-1.22A2 2 0 0110.07 4h3.86a2 2 0 011.664.89l.812 1.22A2 2 0 0018.07 7H19a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V9z" />
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 13a3 3 0 11-6 0 3 3 0 016 0z" />
+          </svg>
+        </div>
+        <div class="stat-details">
+          <div class="stat-value">157</div>
+          <div class="stat-label">Observations</div>
+        </div>
+      </div>
+
+      <div class="stat-card">
+        <div class="stat-icon stat-red">
+          <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 20 20">
+            <path fill-rule="evenodd" d="M8.257 3.099c.765-1.36 2.722-1.36 3.486 0l5.58 9.92c.75 1.334-.213 2.98-1.742 2.98H4.42c-1.53 0-2.493-1.646-1.743-2.98l5.58-9.92zM11 13a1 1 0 11-2 0 1 1 0 012 0zm-1-8a1 1 0 00-1 1v3a1 1 0 002 0V6a1 1 0 00-1-1z" clip-rule="evenodd" />
+          </svg>
+        </div>
+        <div class="stat-details">
+          <div class="stat-value">11</div>
+          <div class="stat-label">Incidents</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Reports List -->
+    <div class="reports-list">
+      @for (report of reports; track report.id) {
+        <div class="report-card">
+          <div class="report-header">
+            <div class="report-icon">
+              <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+              </svg>
+            </div>
+            <div class="report-info">
+              <h3 class="report-title">{{ report.title }}</h3>
+              <div class="report-meta">
+                <span class="report-period">{{ report.period }}</span>
+                <span class="report-separator">•</span>
+                <span class="report-author">{{ report.author }}</span>
+              </div>
+            </div>
+            <span 
+              class="report-status"
+              [ngClass]="getStatusColor(report.status)"
+            >
+              {{ getStatusLabel(report.status) }}
+            </span>
+          </div>
+
+          <div class="report-stats">
+            <div class="report-stat-item">
+              <div class="stat-mini-icon stat-mini-blue">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 9a2 2 0 012-2h.93a2 2 0 001.664-.89l.812-1.22A2 2 0 0110.07 4h3.86a2 2 0 011.664.89l.812 1.22A2 2 0 0018.07 7H19a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V9z" />
+                </svg>
+              </div>
+              <div>
+                <div class="stat-mini-value">{{ report.observations }}</div>
+                <div class="stat-mini-label">Observations</div>
+              </div>
+            </div>
+
+            <div class="report-stat-item">
+              <div class="stat-mini-icon stat-mini-red">
+                <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 20 20">
+                  <path fill-rule="evenodd" d="M8.257 3.099c.765-1.36 2.722-1.36 3.486 0l5.58 9.92c.75 1.334-.213 2.98-1.742 2.98H4.42c-1.53 0-2.493-1.646-1.743-2.98l5.58-9.92zM11 13a1 1 0 11-2 0 1 1 0 012 0zm-1-8a1 1 0 00-1 1v3a1 1 0 002 0V6a1 1 0 00-1-1z" clip-rule="evenodd" />
+                </svg>
+              </div>
+              <div>
+                <div class="stat-mini-value">{{ report.incidents }}</div>
+                <div class="stat-mini-label">Incidents</div>
+              </div>
+            </div>
+
+            <div class="report-stat-item stat-highlight">
+              <div class="stat-mini-icon stat-mini-green">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+                </svg>
+              </div>
+              <div>
+                <div class="stat-mini-value" [ngClass]="getComplianceColor(report.compliance)">{{ report.compliance }}%</div>
+                <div class="stat-mini-label">Conformité</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="report-actions">
+            <button class="action-btn-small action-primary" title="Voir le rapport">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
+              </svg>
+              <span>Voir</span>
+            </button>
+            <button (click)="downloadReport(report.id)" class="action-btn-small action-secondary" title="Télécharger PDF">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
+              </svg>
+              <span>Télécharger</span>
+            </button>
+          </div>
+        </div>
+      }
+    </div>
+  </div>
+</app-layout>
+

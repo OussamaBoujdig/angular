@@ -1,0 +1,170 @@
+<app-layout userRole="admin">
+  <!-- Page Header -->
+  <div class="page-header">
+    <div class="header-content">
+      <button (click)="goBack()" class="back-button">
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7" />
+        </svg>
+      </button>
+      <div>
+        <h1 class="page-title">Détails du Site</h1>
+        <p class="page-subtitle">{{ site.name }}</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Site Content -->
+  <div class="content-wrapper">
+    <!-- Site Info Card -->
+    <div class="site-card">
+      <div class="card-header">
+        <div class="site-icon">
+          <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
+          </svg>
+        </div>
+        <div class="site-info">
+          <h2 class="site-name">{{ site.name }}</h2>
+          <p class="site-location">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
+            </svg>
+            {{ site.location }}
+          </p>
+        </div>
+        <span class="risk-badge" [ngClass]="getRiskClass(site.risk)">
+          {{ getRiskLabel(site.risk) }}
+        </span>
+      </div>
+
+      <div class="site-details">
+        <div class="detail-grid">
+          <div class="detail-item">
+            <span class="detail-label">Projet</span>
+            <span class="detail-value">{{ site.project }}</span>
+          </div>
+          <div class="detail-item">
+            <span class="detail-label">Chef de Chantier</span>
+            <span class="detail-value">{{ site.manager }}</span>
+          </div>
+          <div class="detail-item">
+            <span class="detail-label">Superficie</span>
+            <span class="detail-value">{{ site.area }} m²</span>
+          </div>
+          <div class="detail-item">
+            <span class="detail-label">Travailleurs</span>
+            <span class="detail-value">{{ site.workers }}</span>
+          </div>
+          <div class="detail-item">
+            <span class="detail-label">Date de Début</span>
+            <span class="detail-value">{{ site.startDate }}</span>
+          </div>
+          <div class="detail-item">
+            <span class="detail-label">Score de Risque</span>
+            <span class="detail-value" [ngClass]="getRiskScoreColor(site.riskScore)">
+              {{ site.riskScore }}/100
+            </span>
+          </div>
+        </div>
+
+        <!-- Progress Section -->
+        <div class="progress-section">
+          <h3 class="section-title">Avancement du Projet</h3>
+          <div class="progress-info">
+            <span class="progress-label">Progression</span>
+            <span class="progress-value">{{ site.completion }}%</span>
+          </div>
+          <div class="progress-bar">
+            <div class="progress-fill" [style.width.%]="site.completion"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Stats Grid -->
+    <div class="stats-grid">
+      <div class="stat-card">
+        <div class="stat-icon stat-blue">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-3 7h3m-3 4h3m-6-4h.01M9 16h.01" />
+          </svg>
+        </div>
+        <div class="stat-content">
+          <div class="stat-value">{{ site.observations || 0 }}</div>
+          <div class="stat-label">Observations</div>
+        </div>
+      </div>
+
+      <div class="stat-card">
+        <div class="stat-icon stat-orange">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" />
+          </svg>
+        </div>
+        <div class="stat-content">
+          <div class="stat-value">{{ site.incidents || 0 }}</div>
+          <div class="stat-label">Incidents</div>
+        </div>
+      </div>
+
+      <div class="stat-card">
+        <div class="stat-icon stat-green">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+          </svg>
+        </div>
+        <div class="stat-content">
+          <div class="stat-value">{{ site.compliance || 0 }}%</div>
+          <div class="stat-label">Conformité</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Recent Activities -->
+    <div class="activities-section">
+      <div class="section-header">
+        <h3 class="section-title-large">Activités Récentes</h3>
+      </div>
+      <div class="activities-list">
+        @for (activity of site.recentActivities; track activity.id) {
+          <div class="activity-item">
+            <div class="activity-icon" [ngClass]="getActivityIconClass(activity.type)">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                @if (activity.type === 'observation') {
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
+                } @else if (activity.type === 'incident') {
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" />
+                } @else {
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+                }
+              </svg>
+            </div>
+            <div class="activity-content">
+              <p class="activity-title">{{ activity.title }}</p>
+              <p class="activity-time">{{ activity.time }}</p>
+            </div>
+          </div>
+        }
+      </div>
+    </div>
+
+    <!-- Actions -->
+    <div class="actions-section">
+      <button class="btn-secondary" (click)="goBack()">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18" />
+        </svg>
+        <span>Retour</span>
+      </button>
+      <button class="btn-primary">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z" />
+        </svg>
+        <span>Modifier</span>
+      </button>
+    </div>
+  </div>
+</app-layout>
